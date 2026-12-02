@@ -100,6 +100,9 @@ public class LoungeLifecycleService {
                     }
 
                     lounge.setStatus(LoungeStatus.ENDED);
+                    if (lounge.getEndedAt() == null) {
+                        lounge.setEndedAt(LocalDateTime.now());
+                    }
                     return djLoungeRepository.save(lounge);
                 });
     }

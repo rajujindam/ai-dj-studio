@@ -127,7 +127,8 @@ class LoungeLifecycleServiceTest {
 
         StepVerifier.create(loungeLifecycleService.endLounge(1L, 100L))
                 .expectNextMatches(savedLounge ->
-                        savedLounge.getStatus() == LoungeStatus.ENDED)
+                        savedLounge.getStatus() == LoungeStatus.ENDED
+                                && savedLounge.getEndedAt() != null)
                 .verifyComplete();
 
         verify(djLoungeRepository).save(lounge);
@@ -142,7 +143,8 @@ class LoungeLifecycleServiceTest {
 
         StepVerifier.create(loungeLifecycleService.endLounge(1L, 100L))
                 .expectNextMatches(savedLounge ->
-                        savedLounge.getStatus() == LoungeStatus.ENDED)
+                        savedLounge.getStatus() == LoungeStatus.ENDED
+                                && savedLounge.getEndedAt() != null)
                 .verifyComplete();
 
         verify(djLoungeRepository).save(lounge);

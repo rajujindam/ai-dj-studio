@@ -16,4 +16,8 @@ public interface LoungeParticipantRepository
     Flux<LoungeParticipant> findByLoungeIdAndLeftAtIsNullOrderByJoinedAtAsc(
             Long loungeId
     );
+
+    Flux<LoungeParticipant> findByUserIdOrderByJoinedAtDesc(Long userId);
+
+    Flux<LoungeParticipant> findByLoungeIdOrderByJoinedAtAsc(Long loungeId);
 }

@@ -11,6 +11,8 @@ public interface ChatMessageRepository extends ReactiveCrudRepository<ChatMessag
 
     Flux<ChatMessage> findByLoungeIdOrderByCreatedAtDesc(Long loungeId);
 
+    Flux<ChatMessage> findByLoungeIdOrderByCreatedAtAsc(Long loungeId);
+
     @Query("SELECT * FROM chat_messages WHERE lounge_id = :loungeId ORDER BY created_at DESC LIMIT :limit")
     Flux<ChatMessage> findRecentByLoungeId(Long loungeId, int limit);
 }
